@@ -1,0 +1,7 @@
+pymupdf
+python-docx
+sentence-transformers
+chromadb
+pytest
+requests
+streamlit

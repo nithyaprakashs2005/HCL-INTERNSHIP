@@ -1,0 +1,4 @@
+defect_id,release_id,build_id,severity,status,component
+D-410,R2.6,B130,Low,Open,UI
+D-405,R2.6,B130,Critical,Closed,Payments
+D-402,R2.6,B130,Medium,Resolved,API

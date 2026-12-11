@@ -1,0 +1,3 @@
+defect_id,release_id,build_id,severity,status,component
+D-311,R2.4,B118,Critical,Open,Payments
+D-290,R2.4,B118,Low,Open,UI

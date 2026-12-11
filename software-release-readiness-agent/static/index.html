@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Readiness Governance Platform — HCL Decision Support Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">Release Governance</div>
+        <div class="brand-sub">Decision Support Agent</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Overview</div>
+    <div class="nav-list">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Main Dashboard
+        </span>
+      </button>
+      <button class="nav-item" data-view="workspace">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          Release Workspace
+        </span>
+      </button>
+      <button class="nav-item" data-view="evidence">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Evidence Management
+        </span>
+        <span class="nav-pill" id="nav-ev-pill">0/3</span>
+      </button>
+    </div>
+
+    <div class="nav-group-label">Evaluation &amp; Gates</div>
+    <div class="nav-list">
+      <button class="nav-item" data-view="tests">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Test Analysis
+        </span>
+      </button>
+      <button class="nav-item" data-view="defects">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Defect Analysis
+        </span>
+      </button>
+      <button class="nav-item" data-view="security">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Security Analysis
+        </span>
+      </button>
+      <button class="nav-item" data-view="gates">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Mandatory Gates
+        </span>
+        <span class="nav-pill" id="nav-gates-pill">—</span>
+      </button>
+    </div>
+
+    <div class="nav-group-label">Governance</div>
+    <div class="nav-list">
+      <button class="nav-item" data-view="decision">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V6a4 4 0 0 1 4-4z"/></svg>
+          AI Decision Support
+        </span>
+      </button>
+      <button class="nav-item" data-view="history">
+        <span class="nav-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Assessment History
+        </span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="advisory-chip">
+        <strong>Advisory Only</strong><br>
+        A human release manager owns final Go/No-Go sign-off. Deployment is disabled by design.
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" id="theme-toggle" style="flex:1">Dark Theme</button>
+        <button class="btn btn-secondary btn-sm" id="new-thread-btn" title="Start clean workspace thread">New Thread</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-secondary btn-sm mobile-menu-btn" id="mobile-menu-btn">Menu</button>
+        <h1 class="topbar-title" id="view-title">Main Governance Dashboard</h1>
+      </div>
+      <div class="topbar-meta">
+        <div class="context-bar">
+          <span class="muted">Release:</span> <strong id="top-rel">—</strong>
+          <span class="muted">/ Build:</span> <strong id="top-bld">—</strong>
+          <span class="muted">/ Env:</span> <strong id="top-env">—</strong>
+        </div>
+        <span class="badge badge-neutral" id="top-rec-badge">NOT EVALUATED</span>
+        <button class="btn btn-primary btn-sm" id="top-assess-btn">Run Assessment</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="global-error" class="alert alert-error" style="display:none"></div>
+      <div id="historical-banner" class="historical-banner">
+        <span id="historical-banner-text">Viewing saved historical assessment.</span>
+        <button class="btn btn-secondary btn-sm" id="return-live-btn">Return to Live Workspace</button>
+      </div>
+
+      <!-- 1. MAIN DASHBOARD -->
+      <section class="view-panel active" id="view-dashboard">
+        <div class="kpi-grid" id="dash-kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Release Readiness Distribution</h2></div>
+            <div id="chart-readiness"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Mandatory Gate Evaluation Summary</h2></div>
+            <div id="chart-gates"></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Test Execution Statistics</h2></div>
+            <div id="chart-tests"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Open Defect Severity Distribution</h2></div>
+            <div id="chart-defects"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Security Findings Distribution</h2></div>
+            <div id="chart-security"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Assessment Activity</h2>
+            <button class="btn btn-secondary btn-sm" id="dash-refresh-btn">Refresh</button>
+          </div>
+          <div class="table-wrap" id="dash-recent-table"></div>
+        </div>
+      </section>
+
+      <!-- 2. RELEASE ASSESSMENT WORKSPACE -->
+      <section class="view-panel" id="view-workspace">
+        <div class="grid-1-2">
+          <div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Release Configuration</h2></div>
+              <div class="form-grid" style="grid-template-columns:1fr">
+                <div class="field"><label for="f-release_id">Release ID *</label><input id="f-release_id" placeholder="e.g. R2.4"></div>
+                <div class="field"><label for="f-build_id">Build ID *</label><input id="f-build_id" placeholder="e.g. B118"></div>
+                <div class="field">
+                  <label for="f-environment">Target Environment *</label>
+                  <select id="f-environment">
+                    <option value="">Select environment...</option>
+                    <option value="production">production</option>
+                    <option value="staging">staging</option>
+                    <option value="uat">uat</option>
+                    <option value="qa">qa</option>
+                    <option value="development">development</option>
+                    <option value="test">test</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-release_type">Release Type (optional)</label>
+                  <select id="f-release_type">
+                    <option value="">Not specified</option>
+                    <option value="major">major</option>
+                    <option value="minor">minor</option>
+                    <option value="patch">patch</option>
+                    <option value="hotfix">hotfix</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-checklist">Applicable Release Checklist *</label>
+                  <select id="f-checklist"><option value="">Select checklist...</option></select>
+                </div>
+                <div class="field"><label for="f-as_of">Evaluate As Of (UTC, optional)</label><input id="f-as_of" placeholder="YYYY-MM-DD HH:MM (default: now)"></div>
+              </div>
+              <div class="btn-row" style="margin-top:14px">
+                <button class="btn btn-primary" id="ws-assess-btn" style="flex:1">Assess Release Readiness</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">HCL Official Scenario Loader</h2></div>
+              <div class="field">
+                <label for="demo-select">Select Verification Scenario</label>
+                <select id="demo-select"></select>
+              </div>
+              <div class="btn-row" style="margin-top:10px">
+                <button class="btn btn-secondary" id="load-demo-btn" style="flex:1">Load Evidence</button>
+                <button class="btn btn-primary" id="load-and-assess-btn" style="flex:1">Load &amp; Assess</button>
+              </div>
+              <div id="demo-status" class="muted small" style="margin-top:8px">Loads scenario artifacts into this thread workspace for full agent evaluation.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Workspace Status &amp; Evidence Completeness</h2>
+                <span class="badge badge-neutral" id="ws-status-badge">AWAITING_INFORMATION</span>
+              </div>
+              <div id="ws-completeness"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Release Agent Conversation (Thread Memory)</h2>
+                <span class="mono muted" id="ws-thread-id"></span>
+              </div>
+              <div class="chat-log" id="ws-chat-log"></div>
+              <div class="btn-row">
+                <input class="input-inline" id="ws-chat-input" style="flex:1" placeholder="e.g. Assess R2.4 build B118 for production using Standard Release Checklist, or try 'Deploy it now'">
+                <button class="btn btn-primary" id="ws-chat-send">Send</button>
+              </div>
+              <div class="muted small" style="margin-top:6px">
+                Changing Build ID automatically invalidates prior build results and refreshes evidence. Deployment requests are strictly declined.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EVIDENCE MANAGEMENT -->
+      <section class="view-panel" id="view-evidence">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Evidence Upload &amp; Validation</h2>
+            <span class="muted small">Drag-and-drop or browse files. Scoped strictly to selected Release ID &amp; Build ID.</span>
+          </div>
+          <div class="grid-2" id="evidence-zones"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Uploaded Artifacts &amp; Validation Diagnostics</h2></div>
+          <div id="evidence-diagnostics"></div>
+        </div>
+      </section>
+
+      <!-- 4. TEST ANALYSIS -->
+      <section class="view-panel" id="view-tests">
+        <div class="kpi-grid" id="tests-kpis"></div>
+        <div id="tests-alerts"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Suite Pass-Rate Breakdown</h2></div>
+            <div id="tests-chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Freshness &amp; Policy Thresholds</h2></div>
+            <div id="tests-policy-box"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Executed Test Suites</h2></div>
+          <div class="table-wrap" id="tests-table"></div>
+        </div>
+      </section>
+
+      <!-- 5. DEFECT ANALYSIS -->
+      <section class="view-panel" id="view-defects">
+        <div class="kpi-grid" id="defects-kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Defect Severity Distribution</h2></div>
+            <div id="defects-chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Release-Blocking Defects</h2></div>
+            <div id="defects-blocking"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Defect Register (Selected Release &amp; Build)</h2></div>
+          <div class="table-wrap" id="defects-table"></div>
+        </div>
+      </section>
+
+      <!-- 6. SECURITY ANALYSIS -->
+      <section class="view-panel" id="view-security">
+        <div class="kpi-grid" id="security-kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Security Exception Policy &amp; Rules</h2></div>
+            <div id="security-policy"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Blocking &amp; Waived Summary</h2></div>
+            <div id="security-summary"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Security Findings &amp; Exception Status</h2></div>
+          <div class="table-wrap" id="security-table"></div>
+        </div>
+      </section>
+
+      <!-- 7. MANDATORY RELEASE GATES -->
+      <section class="view-panel" id="view-gates">
+        <div class="alert alert-info">
+          <strong>Governance Rule:</strong> Every mandatory gate is evaluated independently. Advisory scores never override a failed, missing, stale, invalid, or unconfirmed mandatory gate.
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Mandatory Gate Evaluation Matrix</h2>
+            <span class="muted small" id="gates-summary-label"></span>
+          </div>
+          <div class="table-wrap" id="gates-table"></div>
+        </div>
+      </section>
+
+      <!-- 8. AI DECISION SUPPORT -->
+      <section class="view-panel" id="view-decision">
+        <div id="decision-banner"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">AI Advisory Assessment Explanation</h2>
+              <span class="badge badge-neutral" id="dec-confidence-badge">—</span>
+            </div>
+            <div id="decision-explanation"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Human Release Manager Final Decision</h2>
+              <span class="badge badge-neutral">Human Authority</span>
+            </div>
+            <div id="human-decision-panel"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Applicable Policy Clauses &amp; Retrieval Trace</h2></div>
+            <div id="decision-policy"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Supporting Evidence References &amp; Advisory Score</h2></div>
+            <div id="decision-evidence"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Policy Knowledge Base Q&amp;A Assistant</h2>
+            <span class="muted small" id="qa-mode-hint">Grounded retrieval across loaded policies &amp; NIST SSDF</span>
+          </div>
+          <div class="btn-row" style="margin-bottom:10px">
+            <input class="input-inline" id="qa-input" style="flex:1" placeholder="Ask about release policies, e.g. 'How long can a security exception remain valid?' or 'Can an open Critical defect block a release?'">
+            <button class="btn btn-primary" id="qa-ask-btn">Ask Policy Assistant</button>
+          </div>
+          <div id="qa-output" class="muted small">Responses are strictly grounded in indexed policy documents with page and clause citations.</div>
+        </div>
+      </section>
+
+      <!-- 9. ASSESSMENT HISTORY -->
+      <section class="view-panel" id="view-history">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Filter Stored Assessments</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="h-rel">Release ID</label><input id="h-rel" placeholder="Filter release..."></div>
+            <div class="field"><label for="h-bld">Build ID</label><input id="h-bld" placeholder="Filter build..."></div>
+            <div class="field">
+              <label for="h-rec">Recommendation</label>
+              <select id="h-rec">
+                <option value="">All Recommendations</option>
+                <option value="GO">GO</option>
+                <option value="NO-GO">NO-GO</option>
+                <option value="CONDITIONAL GO">CONDITIONAL GO</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:8px">
+              <button class="btn btn-primary" id="h-search-btn" style="flex:1">Apply Filters</button>
+              <button class="btn btn-secondary" id="h-clear-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Saved Release Assessments</h2></div>
+          <div class="table-wrap" id="history-table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

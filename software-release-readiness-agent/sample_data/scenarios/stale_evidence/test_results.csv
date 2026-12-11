@@ -1,0 +1,3 @@
+release_id,build_id,suite,executed,passed,failed,run_at
+R2.5,B120,regression,420,412,8,2026-10-10 22:10
+R2.5,B120,smoke,60,60,0,2026-10-10 21:40

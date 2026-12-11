@@ -1,0 +1,12 @@
+{
+  "description": "Open Critical defect on build B118 (official sample rows)",
+  "expected": "NO-GO",
+  "fields": {
+    "release_id": "R2.4",
+    "build_id": "B118",
+    "environment": "production",
+    "release_type": "minor",
+    "checklist": "Standard Release Checklist"
+  },
+  "as_of": "2026-10-15 09:00"
+}

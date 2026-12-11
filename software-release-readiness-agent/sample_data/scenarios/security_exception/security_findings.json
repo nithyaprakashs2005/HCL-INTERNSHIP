@@ -1,0 +1,9 @@
+[
+  {
+    "release_id": "R2.6",
+    "finding_id": "F-301",
+    "severity": "High",
+    "exception_approved": true,
+    "expires_on": "2026-12-31"
+  }
+]

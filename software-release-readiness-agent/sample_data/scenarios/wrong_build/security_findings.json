@@ -1,0 +1,9 @@
+[
+  {
+    "release_id": "R2.4",
+    "finding_id": "F-201",
+    "severity": "Low",
+    "exception_approved": false,
+    "expires_on": null
+  }
+]
